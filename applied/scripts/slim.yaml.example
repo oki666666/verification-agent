@@ -1,0 +1,29 @@
+# .slim.yaml — slim.sh 設定ファイルテンプレート
+# このファイルをプロジェクトルートに `.slim.yaml` としてコピーして使用してください
+#
+# 使い方:
+#   slim up    # 全サービスを一括起動
+#   slim down  # 全サービスを一括停止
+#   slim status # 起動状態を確認
+
+services:
+  # フロントエンド（例: Next.js / Vite）
+  - domain: myapp       # https://myapp.test でアクセス可能
+    port: 3000
+    routes:
+      # /api へのリクエストをバックエンドにルーティング
+      - path: /api
+        port: 8080
+
+  # バックエンド API（例: Express / FastAPI）
+  - domain: api
+    port: 8080
+
+  # 管理画面（例: React Admin / Storybook）
+  - domain: dashboard
+    port: 5173
+
+# ── 最小構成（シンプルな単一サービス） ──
+# services:
+#   - domain: myapp
+#     port: 3000
