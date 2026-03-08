@@ -1,0 +1,23 @@
+# slim.sh 設定ファイルのサンプル
+# プロジェクトルートに .slim.yaml として配置する
+#
+# 使い方:
+#   slim up    # 全サービスを一括起動
+#   slim down  # 全サービスを一括停止
+#
+# 詳細: https://slim.sh/ | https://github.com/kamranahmedse/slim
+
+services:
+  # フロントエンド (例: Next.js / Vite)
+  - domain: myapp
+    port: 3000
+    routes:
+      # API だけ別ポートにルーティング
+      - path: /api
+        port: 8080
+
+  # 管理画面
+  - domain: dashboard
+    port: 5173
+
+log_mode: minimal  # minimal | verbose
